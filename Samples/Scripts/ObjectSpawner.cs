@@ -70,9 +70,11 @@ namespace Alkibit.Collections.Samples
 
         void Summon(Vector3 position)
         {
-            GameObject go = Instantiate(prefabs.GetRandomItem());
+            GameObject prefab = prefabs.GetRandomItem();
+            GameObject go = Instantiate(prefab);
 
             go.transform.position += position;
+            go.name = prefab.name;
         }
 
         [ContextMenu("Set Curve")]

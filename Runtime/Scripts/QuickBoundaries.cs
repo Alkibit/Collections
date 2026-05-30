@@ -1,5 +1,8 @@
 ﻿using System;
 using UnityEngine;
+#if ODIN_INSPECTOR
+using Sirenix.OdinInspector;
+#endif
 
 namespace Alkibit.Physics
 {
@@ -16,6 +19,10 @@ namespace Alkibit.Physics
         {
             public float radius;
         }
+#if ODIN_INSPECTOR
+        [HideLabel]
+        [BoxGroup("Boundary")]
+#endif
 
         [Serializable]
         public struct Boundary
@@ -26,7 +33,15 @@ namespace Alkibit.Physics
                 Box,
                 Sphere,
             }
+#if ODIN_INSPECTOR
+            [ShowIf("type", BoundaryType.Box)]
+            [HideLabel]
+#endif
             public BoxBoundary box;
+#if ODIN_INSPECTOR
+            [ShowIf("type", BoundaryType.Sphere)]
+            [HideLabel]
+#endif
             public SphereBoundary sphere;
             public BoundaryType type;
         }

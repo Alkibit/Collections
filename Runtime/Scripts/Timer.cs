@@ -1,4 +1,6 @@
+#if ODIN_INSPECTOR
 using Sirenix.OdinInspector;
+#endif
 using System;
 using UnityEngine;
 using UnityEngine.Events;
@@ -6,13 +8,15 @@ using UnityEngine.Events;
 namespace Alkibit.Collections
 {
     /// <summary>
-    /// A basic Timer class used for timers and countdowns
+    /// A Timer class used for timers and countdowns
     /// </summary>
     [Serializable]
     public class Timer
     {
         public float startTime;
+#if ODIN_INSPECTOR
         [ReadOnly]
+#endif
         public float time;
         [HideInInspector]
         public UnityEvent onEnd;
@@ -42,7 +46,7 @@ namespace Alkibit.Collections
     }
 
     /// <summary>
-    /// A basic Timer class, that loops
+    /// A Timer class, that loops
     /// </summary>
     [Serializable]    
     
@@ -62,7 +66,7 @@ namespace Alkibit.Collections
     }
 
     /// <summary>
-    /// A basic Timer class, that counts up, instead of down
+    /// A Timer class, that counts up, instead of down
     /// </summary>
     public class UptimeTimer : Timer
     {
@@ -72,6 +76,10 @@ namespace Alkibit.Collections
             return false;
         }
     }
+
+    /// <summary>
+    /// A Timer class, that can be configured to count up or down, and loop or not
+    /// </summary>
 
     [Serializable]
     public class FlexibleTimer: Timer

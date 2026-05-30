@@ -6,12 +6,12 @@ namespace Alkibit.Collections.Samples
     [RequireComponent(typeof(Rigidbody))]
     public class PhysicsTargetFollowing : MonoBehaviour, IOnUpdate
     {
-
-        public TargetSearch.Target target;
+        public Target target;
         public Tween tween;
         public float speed = 1f;
 
         public Vector3 offset;
+
         public QuickBoundaries.Boundary boundary = new();
 
         private Rigidbody rb;

@@ -5,12 +5,12 @@ namespace Alkibit.Collections.Samples
 {
     public class TargetFollowing2D : MonoBehaviour, IOnUpdate
     {
-
-        public TargetSearch.Target target;
+        public Target target;
         public Tween tween;
         public float speed = 1f;
 
         public Vector2 offset;
+
         public QuickBoundaries.Boundary boundary = new();
 
         public void OnUpdate()

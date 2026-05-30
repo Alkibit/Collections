@@ -5,7 +5,14 @@ namespace Alkibit.Collections
 {
     public static class RandomizedArrayExtender
     {
+        /// <summary>
+        /// Returns a random item from the array.
+        /// </summary>
         public static T GetRandomItem<T>(this T[] array) => array[Random.Range(0, array.Length)];
-        public static T GetRandomItem<T>(this List<T> array) => array[Random.Range(0, array.Count)];
+
+        /// <summary>
+        /// Returns a random item from the list.
+        /// </summary>
+        public static T GetRandomItem<T>(this List<T> list) => list[Random.Range(0, list.Count)];
     }
 }

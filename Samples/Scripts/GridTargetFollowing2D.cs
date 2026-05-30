@@ -4,7 +4,7 @@ namespace Alkibit.Collections.Samples
 {
     public class GridTargetFollowing2D : MonoBehaviour
     {
-        public TargetSearch.Target target;
+        public Target target;
 
         public int times = 1;
         public float cellSize = 1;

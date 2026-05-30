@@ -5,7 +5,7 @@ namespace Alkibit.Collections.Samples
     public class RotateTowards : MonoBehaviour, IOnUpdate
     {
         public float offset;
-        public TargetSearch.Target target;
+        public Target target;
 
         public void OnUpdate()
         {

@@ -1,6 +1,10 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+#if ODIN_INSPECTOR
+using Sirenix.OdinInspector;
+#endif
+
 namespace Alkibit.Collections.Samples
 {
     public class PointsFollower : MonoBehaviour, IOnUpdate
@@ -16,7 +20,9 @@ namespace Alkibit.Collections.Samples
         public float speed;
         public UnityEvent onFinish;
         public LoopType loopType;
-
+#if ODIN_INSPECTOR
+        [HideLabel]
+#endif
         public LoopingTimer timer;
 
         private int pointIndex;
