@@ -65,17 +65,24 @@ namespace Alkibit.Collections
 
         public static GameObject FindGameObjectByName(string name, FindObjectsInactive foi = FindObjectsInactive.Exclude)
         {
+            if (string.IsNullOrEmpty(name))
+                throw new ArgumentException("Target name must not be null or empty.", nameof(name));
+
             if (namedObjectCache.TryGetValue(name, out GameObject cachedObject))
             {
-                return cachedObject;
+                if (cachedObject == null)
+                    namedObjectCache.Remove(name);
+                else
+                    return cachedObject;
             }
 
-            GameObject foundObject = new();
+            GameObject foundObject = null;
             foreach (GameObject obj in UnityEngine.Object.FindObjectsByType<GameObject>(foi))
             {
                 if (obj.name == name)
                 {
                     foundObject = obj;
+                    break;
                 }
             }
 
@@ -84,10 +91,8 @@ namespace Alkibit.Collections
                 namedObjectCache[name] = foundObject;
                 return foundObject;
             }
-            else
-            {
-                throw new Exception($"TargetSearch: No GameObject found with name '{name}'");
-            }
+
+            throw new Exception($"TargetSearch: No GameObject found with name '{name}'");
         }
 
         public static Vector3 GetTargetPosition(Target target)
@@ -101,6 +106,12 @@ namespace Alkibit.Collections
                 case TargetType.NamedObject:
                     return FindGameObjectByName(target.name).transform.position;
                 case TargetType.Mouse:
+                    if (Camera.main == null)
+                    {
+                        Debug.LogWarning("TargetSearch: Camera.main is null; cannot resolve mouse position.");
+                        return Vector3.zero;
+                    }
+
                     Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
                     mousePosition.z = 0;
                     return mousePosition;
