@@ -4,6 +4,9 @@ namespace Alkibit.Collections
 {
     public static class TimeFormatting
     {
+        /// <summary>
+        /// Formats a time in seconds to a string in the format of hh:mm:ss or hh:mm:ss:ms depending on the showMilliseconds parameter.
+        /// </summary>
         public static string FormatTime(float time, bool showMilliseconds = false)
         {
             int hours = Mathf.FloorToInt(time / 3600);

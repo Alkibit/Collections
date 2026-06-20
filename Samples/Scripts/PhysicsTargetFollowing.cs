@@ -1,4 +1,3 @@
-using Alkibit.Physics;
 using UnityEngine;
 
 namespace Alkibit.Collections.Samples

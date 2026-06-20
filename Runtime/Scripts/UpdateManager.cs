@@ -1,42 +1,59 @@
-using System.Linq;
+#if ODIN_INSPECTOR
+using Sirenix.OdinInspector;
+#endif
 using UnityEngine;
 
 namespace Alkibit.Collections
 {
+    /// <summary>
+    /// Manager that updates all updatable objects using IOnUpdate, IDisabledUpdate and IInitializable interfaces.
+    /// </summary>
     public class UpdateManager : MonoBehaviour
     {
+#if ODIN_INSPECTOR
+        [Title("Update Manager","The center of all updates")]
+#else
         [Header("UpdateManager")]
-        public bool isPaused;
-        public bool controlPause = false;
+#endif
+
+#if ODIN_INSPECTOR
+        [EnableIf("@controlPause")]
+#endif
+        [SerializeField]
+        private bool isPaused;
+        [SerializeField]
+        private bool controlPause = false;
         public static bool IsPaused { get; private set; }
         public static UpdateManager Instance { get; private set; }
 
-        private void Start()
+        private void Awake()
         {
             Instance = this;
             isPaused = IsPaused;
+
+            foreach (MonoBehaviour behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include))
+            {
+                if (behaviour is IInitializable init)
+                {
+                    init.Initialize();
+                }
+            }
         }
 
         private void Update()
         {
             if (controlPause)
-            {
                 IsPaused = isPaused;
-            }
             else
-            {
                 isPaused = IsPaused;
-            }
 
-            if (IsPaused) return;
-
-            foreach (MonoBehaviour behaviour in FindObjectsByType<MonoBehaviour>())
+            foreach (MonoBehaviour behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include))
             {
-                if (behaviour.GetType().GetInterfaces().Contains(typeof(IOnUpdate)))
-                {
-                    if (!behaviour.enabled) continue;
-                    ((IOnUpdate)behaviour).OnUpdate();
-                }
+                if (behaviour is IDisabledUpdate disabled)
+                    disabled.DisabledUpdate();
+
+                if (behaviour is IOnUpdate update && behaviour.enabled && !IsPaused)
+                    update.OnUpdate();
             }
         }
 
@@ -49,12 +66,21 @@ namespace Alkibit.Collections
 
         private void OnApplicationPause(bool pause) { if (pause) { Pause(); } }
 
+        /// <summary>
+        /// Pauses the game
+        /// </summary>
         public static void Pause() =>
             IsPaused = true;
 
+        /// <summary>
+        /// Resumes the game
+        /// </summary>
         public static void Resume() =>
             IsPaused = false;
 
+        /// <summary>
+        /// Toggles the pause state of the game
+        /// </summary>
         public static void TogglePause() =>
             IsPaused = !IsPaused;
     }

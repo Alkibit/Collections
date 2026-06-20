@@ -8,6 +8,8 @@ This is a unity package, that is used by Alkibit's other packages and games.
 - [Features](#features)
     - [`Curves`](#curves)
     - [`IOnUpdate`](#ionupdate)
+    - [`IDisabledUpdate`](#idisabledupdate)
+    - [`IInitializable`](#iinitializable)
     - [`QuickBoundaries`](#quickboundaries)
     - [`RandomizedArrayExtender`](#randomizedarrayextender)
     - [`TargetSearch`](#targetsearch)
@@ -45,11 +47,22 @@ A curve with a capability of an `AnimationCurve`:
 
 ---
 ### `IOnUpdate`
-Updates every frame by `UpdateManager` when is unpaused
-
 `void OnUpdate()`
 
 The function that is called every frame by `UpdateManager` when is unpaused
+
+---
+### `IDisabledUpdate`
+`void DisabledUpdate()`
+
+The function that is called every frame by `UpdateManager`, even if disabled
+
+---
+### `IInitializable`
+
+`void Initialize()`
+
+Fires at the start of the scene, even if the component is disabled.
 
 ---
 ### `QuickBoundaries`
@@ -77,7 +90,7 @@ A generic boundary
 
 Gets if a point is in a boundary that is at the `position`
 
-`void DrawGizmos`
+`void DrawGizmos()`
 
 Draws Gizmos of the boundary
 
@@ -155,7 +168,7 @@ A class to tween values for smooth animations using code
 
 `enum Tween`
 
-**This is outside of this class, but in the same namespace.** The type of the tween:
+**This is outside of this class, but very related.** The type of the tween:
 - `Linear` - the speed is the same during the whole tween
 - `Logarithmic` - the speed is high at the beggining, but low at the end
 - `Exponential` - the speed is low at the beggining, but high at the end

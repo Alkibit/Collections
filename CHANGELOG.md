@@ -1,3 +1,10 @@
+## [1.2.0] 2026.06.14
+### Timers rework
+- Added IDisabledUpdates
+- Added IInitializable
+- Added more xml comments into the code
+- Made upto 2x runtime optimization in UpdateManager
+
 ## [1.1.0] 2026.05.09
 ### Timers rework
 - Changed `Timer` class

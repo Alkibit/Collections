@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Alkibit.Collections
 {
+    /// <summary>
+    /// The how to tween an object
+    /// </summary>
     [Serializable]
     public enum Tween
     {

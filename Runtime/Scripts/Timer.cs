@@ -85,7 +85,9 @@ namespace Alkibit.Collections
     public class FlexibleTimer: Timer
     {
         public bool isCountUp;
+#if ODIN_INSPECTOR
         [HideIf("@isCountUp")]
+#endif
         public bool isLooping;
 
         public override bool Tick(float time)

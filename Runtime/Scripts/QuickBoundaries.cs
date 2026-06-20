@@ -4,8 +4,11 @@ using UnityEngine;
 using Sirenix.OdinInspector;
 #endif
 
-namespace Alkibit.Physics
+namespace Alkibit.Collections
 {
+    /// <summary>
+    /// A useful class to determine quicjkly the boundaries and look into if a point is inside it.
+    /// </summary>
     public static class QuickBoundaries
     {
         [Serializable]
@@ -27,6 +30,9 @@ namespace Alkibit.Physics
         [Serializable]
         public struct Boundary
         {
+            /// <summary>
+            /// The type of the boundary, either box, sphere or none.
+            /// </summary>
             public enum BoundaryType
             {
                 None,
@@ -46,6 +52,13 @@ namespace Alkibit.Physics
             public BoundaryType type;
         }
 
+        /// <summary>
+        /// Gets a boundary and a point position and checks if the point is inside the boundary.
+        /// </summary>
+        /// <param name="position">The position of the boundary</param>
+        /// <param name="point">The point to check</param>
+        /// <param name="boundary">The boundary to check against</param>
+        /// <returns>true if the point is inside the boundary; otherwise, false</returns>
         public static bool IsInsideBoundary(Vector3 position, Vector3 point, Boundary boundary)
         {
             switch (boundary.type)
@@ -85,6 +98,11 @@ namespace Alkibit.Physics
         private static void DrawSphereGizmos(SphereBoundary sphere, Vector3 position) =>
             Gizmos.DrawWireSphere(position, sphere.radius);
 
+        /// <summary>
+        /// Draws gizmos for the boundary, useful for debugging purposes.
+        /// </summary>
+        /// <param name="boundary">The boundary for which to draw gizmos</param>
+        /// <param name="position">The position of the boundary</param>
         public static void DrawGizmos(Boundary boundary, Vector3 position)
         {
             switch (boundary.type)
