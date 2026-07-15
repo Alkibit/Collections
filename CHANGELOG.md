@@ -1,3 +1,8 @@
+## [1.3.0] 2026.07.16
+### A Star pathfinding
+- Implemented A* pathfinding in AStar class
+- Created AStarTargetFollowing2D
+
 ## [1.2.0] 2026.06.14
 ### Timers rework
 - Added IDisabledUpdates

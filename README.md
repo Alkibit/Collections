@@ -1,4 +1,4 @@
-![version](https://img.shields.io/badge/Alkibit.Collections-1.1.0--stable-green)
+![version](https://img.shields.io/badge/Alkibit.Collections-1.3.0--beta-yellow)
 
 ## About
 This is a unity package, that is used by Alkibit's other packages and games.
@@ -6,6 +6,7 @@ This is a unity package, that is used by Alkibit's other packages and games.
 ### Table of contents
 - [Requirements](#requirements)
 - [Features](#features)
+    - ['AStar'](#astar)
     - [`Curves`](#curves)
     - [`IOnUpdate`](#ionupdate)
     - [`IDisabledUpdate`](#idisabledupdate)
