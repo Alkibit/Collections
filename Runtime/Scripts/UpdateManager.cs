@@ -52,7 +52,7 @@ namespace Alkibit.Collections
                 if (behaviour is IDisabledUpdate disabled)
                     disabled.DisabledUpdate();
 
-                if (behaviour is IOnUpdate update && behaviour.enabled && !IsPaused)
+                if (behaviour is IOnUpdate update && behaviour.enabled && !IsPaused && behaviour.gameObject.activeSelf)
                     update.OnUpdate();
             }
         }

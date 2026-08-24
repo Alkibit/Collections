@@ -11,6 +11,10 @@ namespace Alkibit.Collections.Samples
         public FlexibleTimer timer;
         public UnityEvent onTimerEnd;
 
+        private void Awake()
+        {
+            timer.Reset();
+        }
         private void Start()
         {
             timer.Reset();

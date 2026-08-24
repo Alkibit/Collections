@@ -103,13 +103,13 @@ namespace Alkibit.Collections
         /// All the ways AStar algorithm is going to allow the pathfinding routes
         /// </summary>
         [Serializable]
-        public struct MovementRules
+        public class MovementRules
         {
             /// <summary>
             /// One of the rules or the direction to move for MovementRules
             /// </summary>
             [Serializable]
-            public struct Rule
+            public class Rule
             {
                 /// <summary>
                 /// The direction of the difference to move from a node
@@ -130,7 +130,7 @@ namespace Alkibit.Collections
             /// </summary>
             public Rule[] moves;
 
-            MovementRules(Rule[] moves)
+            public MovementRules(Rule[] moves)
             {
                 this.moves = moves;
             }
@@ -207,6 +207,10 @@ namespace Alkibit.Collections
             /// The clanky debug mode for showing what happens internally using Gizmos
             /// </summary>
             public bool debugMode = false;
+            /// <summary>
+            /// The minimum proximity pathfinding should search
+            /// </summary>
+            public int minimalProximity = 0;
 
             /// <summary>
             /// Open nodes, that are candidates to be explored
@@ -235,7 +239,7 @@ namespace Alkibit.Collections
 
             int i = 0;
 
-            while (context.openNodes.Count >= 0)
+            while (context.openNodes.Count > 0)
             {
                 if (context.debugMode)
                 {
@@ -254,8 +258,9 @@ namespace Alkibit.Collections
                         }
                     }
                 }
+
                 foreach (Node node in context.exploredNodes)
-                    if (node.position == context.end)
+                    if (GetDistance(node.position,context.end, context) <= 0)
                     {
                         List<Vector2> nodes = GetTree(node);
                         return nodes;
@@ -272,6 +277,12 @@ namespace Alkibit.Collections
                     throw new PathTooLongException(context);
                 }
             }
+            foreach (Node node in context.exploredNodes)
+                if (GetDistance(node.position, context.end, context) <= (context.minimalProximity + 1) * context.gridSize)
+                {
+                    List<Vector2> nodes = GetTree(node);
+                    return nodes;
+                }
             throw new PathNotFoundException(context);
         }
 
@@ -293,7 +304,6 @@ namespace Alkibit.Collections
                     lowestIndex = i;
                 }
             }
-
             return context.openNodes[lowestIndex];
         }
 

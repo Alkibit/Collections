@@ -12,6 +12,7 @@ public class AStarTargetFollowing2D : MonoBehaviour, IOnUpdate
     public float gridSize = 1f;
     public float speed = 1f;
     public float waitTimeBetweenPoints = 0f;
+    public int minimalProximity = 0;
     public AStar.DistanceMethod distanceMethod = AStar.DistanceMethod.Chebyshev;
     public bool isCustomMoved = false;
 #if ODIN_INSPECTOR
@@ -56,6 +57,8 @@ public class AStarTargetFollowing2D : MonoBehaviour, IOnUpdate
             gridSize = gridSize,
             distanceMethod = distanceMethod,
             movementRule = customMoves,
+            minimalProximity = minimalProximity,
+            debugMode = true
         });
         pointIndex = 0;
     }
